@@ -38,17 +38,17 @@ Trước khi chạy code, bạn cần mở công cụ **Bitmap Display** trong t
 
 ## 🏗 Cấu trúc kiến trúc mã nguồn
 
-Chương trình được thiết kế theo dạng Module hóa (Clean Code) thông qua các khối chương trình con chuyên biệt:
+```text
 main (Khởi tạo RAM, Heap và điều hướng trung tâm)
-└── menu_loop (Vòng lặp sự kiện giao tiếp và kiểm tra lựa chọn nhập vào)
-├── strip_newline (Chương trình con tiền xử lý chuỗi đường dẫn tệp)
-└── draw_bmp (Chương trình con xử lý đồ họa lõi)
-├── Bước 1: Mở tệp (Syscall 1024) và lưu File Descriptor (fd) vào s0
-├── Bước 2: Đọc tệp vào RAM (Syscall 63)
-├── Bước 3: Đóng tệp sớm (Syscall 57)
-├── Bước 4: Giải mã cấu trúc Header (Data Offset, Width, Height, Bit depth)
-├── Bước 5: Kiểm tra tính hợp lệ của tệp ảnh đồ họa
-└── Bước 6: Vòng lặp giải mã màu (B-G-R 24-bit ➔ 0x00RRGGBB 32-bit) và vẽ ảnh
+ └── menu_loop (Vòng lặp sự kiện giao tiếp và kiểm tra lựa chọn nhập vào)
+      ├── strip_newline (Chương trình con tiền xử lý chuỗi đường dẫn tệp)
+      └── draw_bmp (Chương trình con xử lý đồ họa lõi)
+           ├── Bước 1: Mở tệp (Syscall 1024) và lưu File Descriptor (fd) vào s0
+           ├── Bước 2: Đọc tệp vào RAM (Syscall 63)
+           ├── Bước 3: Đóng tệp sớm (Syscall 57)
+           ├── Bước 4: Giải mã cấu trúc Header (Data Offset, Width, Height, Bit depth)
+           ├── Bước 5: Kiểm tra tính hợp lệ của tệp ảnh đồ họa
+           └── Bước 6: Vòng lặp giải mã màu (B-G-R 24-bit ➔ 0x00RRGGBB 32-bit) và vẽ ảnh
 ---
 
 ## 🚀 Hướng dẫn khởi chạy chi tiết
